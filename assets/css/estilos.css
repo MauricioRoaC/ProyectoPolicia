@@ -1,0 +1,152 @@
+/* Fuente general */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+:root{
+  --verde:#627221;
+  --oscuro:#222;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  font-family:'Roboto',sans-serif;
+  background:#fff;
+  color:#333;
+}
+
+/* Top bar (opcional, visible en desktop) */
+#topbar{
+  background:#455119;
+  color:#eee;
+  font-size:14px;
+}
+#topbar a{ color:#eee; text-decoration:none; }
+#topbar .social a{ margin-left:10px; }
+
+/* Navbar */
+.navbar{
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.navbar-brand img{ height:50px; }
+
+.navbar-nav .nav-link{
+  font-weight:500;
+  padding:14px 16px;
+  position:relative;
+}
+.navbar-nav .nav-link::after{
+  content:"";
+  position:absolute;
+  left:10%;
+  bottom:6px;
+  width:0%;
+  height:2px;
+  background:var(--verde);
+  transition:width .25s ease;
+}
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after{
+  width:80%;
+}
+
+/* Carrusel */
+.carousel-item img{
+  height: 56vh;
+  object-fit: cover;
+}
+
+/* Sección Misión / Visión */
+.section-mv{
+  padding: 70px 0;
+  text-align:center;
+}
+.section-mv h2{
+  color:var(--verde);
+  font-weight:800;
+  margin-bottom:10px;
+}
+.section-mv p{
+  max-width:900px;
+  margin:0 auto 24px auto;
+  line-height:1.7;
+}
+.section-mv .mv-image{
+  max-width:520px;
+  border-radius:12px;
+  margin:28px auto;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+}
+
+/* Cards */
+.card{
+  transition:transform .25s, box-shadow .25s;
+  border: none;
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.12);
+}
+.card-title{ color:#222; font-weight:700; }
+
+/* Badges y botones en color institucional */
+.badge-verde{ background:var(--verde); }
+.btn-verde{
+  background:var(--verde);
+  color:#fff;
+  border:none;
+}
+.btn-verde:hover{ filter:brightness(.92); color:#fff; }
+
+/* Footer */
+footer{
+  background:#455119;
+  color:#ddd;
+}
+footer h5, footer h4{ color:#fff; }
+footer a{ color:#ddd; text-decoration:none; }
+footer a:hover{ color:#fff; }
+
+.footer-icons a{
+  display:inline-block;
+  margin-right:8px;
+  width:38px;height:38px;
+  line-height:38px;text-align:center;
+  border:1px solid #fff;border-radius:50%;
+  color:#fff;
+}
+.footer-bottom{
+  background:#455119;
+  color:#bbb;
+  font-size:14px;
+}
+
+/* Utilidades */
+.hr-soft{ border-top:1px solid rgba(0,0,0,.08); }
+
+/* Grid igual para novedades */
+.grid-3, .grid-2{
+  display:grid;
+  gap:24px;
+}
+@media(min-width:768px){
+  .grid-2{ grid-template-columns: repeat(2,1fr); }
+}
+@media(min-width:992px){
+  .grid-3{ grid-template-columns: repeat(3,1fr); }
+}
+
+/* Tarjeta fija en alto para noticias iguales */
+.card-news .card-img-top{
+  height:180px; object-fit:cover;
+}
+.card-news .card-body{
+  min-height: 160px;
+}
+
+/* Map iframe */
+.map-embed{
+  width:100%; height:420px; border:0; border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
